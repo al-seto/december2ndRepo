@@ -29,6 +29,10 @@ EOF
     git_repo             = "terragoat"
     yor_trace            = "347af3cd-4f70-4632-aca3-4d5e30ffc0b6"
   })
+root_block_device {
+encrypted     = true
+}
+
 }
 
 resource "aws_ebs_volume" "web_host_storage" {
