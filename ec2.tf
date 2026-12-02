@@ -72,6 +72,7 @@ resource "aws_volume_attachment" "ebs_att" {
   device_name = "/dev/sdh"
   volume_id   = "${aws_ebs_volume.web_host_storage.id}"
   instance_id = "${aws_instance.web_host.id}"
+
 }
 
 resource "aws_security_group" "web-node" {
@@ -79,6 +80,7 @@ resource "aws_security_group" "web-node" {
   name        = "${local.resource_prefix.value}-sg"
   description = "${local.resource_prefix.value} Security Group"
   vpc_id      = aws_vpc.web_vpc.id
+
 
   ingress {
     from_port = 80
@@ -138,6 +140,7 @@ resource "aws_subnet" "web_subnet" {
   availability_zone       = "${var.region}a"
   map_public_ip_on_launch = true
 
+
   tags = merge({
     Name = "${local.resource_prefix.value}-subnet"
     }, {
@@ -157,7 +160,6 @@ resource "aws_subnet" "web_subnet2" {
   cidr_block              = "172.16.11.0/24"
   availability_zone       = "${var.region}b"
   map_public_ip_on_launch = true
-
   tags = merge({
     Name = "${local.resource_prefix.value}-subnet2"
     }, {
